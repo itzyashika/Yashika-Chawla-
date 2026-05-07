@@ -1,0 +1,1195 @@
+<!-- ========================================= -->
+<!--         FULL PORTFOLIO WEBSITE            -->
+<!-- ========================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yashika Magical World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Cinzel',serif;
+background:black;
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* ================= CURSOR ================= */
+
+.cursor{
+width:14px;
+height:14px;
+border-radius:50%;
+background:#ffe08a;
+position:fixed;
+top:0;
+left:0;
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:999999;
+box-shadow:0 0 10px #ffe08a;
+transition:0.1s;
+}
+
+.cursor-grow{
+width:28px;
+height:28px;
+border:2px solid #ffe08a;
+background:transparent;
+}
+
+/* ================= ENTER PAGE ================= */
+
+.intro{
+position:fixed;
+inset:0;
+z-index:9999;
+
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.88)),
+url("photo/Лунный город магов.jpg");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+
+transition:1s;
+}
+
+.intro h1{
+font-size:100px;
+line-height:0.95;
+color:#ffe8a0;
+}
+
+.intro span{
+font-size:24px;
+letter-spacing:10px;
+display:block;
+margin-bottom:20px;
+}
+
+.intro p{
+margin-top:30px;
+font-size:24px;
+line-height:1.8;
+color:#f5f0e6;
+}
+
+.enter-btn{
+margin-top:45px;
+padding:18px 55px;
+border:none;
+border-radius:60px;
+font-size:18px;
+letter-spacing:4px;
+
+background:
+linear-gradient(45deg,#d9b05f,#ffe9b5);
+
+color:black;
+font-family:'Cinzel',serif;
+cursor:pointer;
+transition:0.4s;
+}
+
+.enter-btn:hover{
+transform:scale(1.08);
+}
+
+/* ================= NAVBAR ================= */
+
+.menu{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+padding:18px 30px;
+border-radius:80px;
+
+background:
+rgba(8,16,35,0.95);
+
+backdrop-filter:blur(20px);
+
+z-index:1000;
+opacity:0;
+transition:1s;
+}
+
+.showMenu{
+opacity:1;
+}
+
+.menu ul{
+display:flex;
+gap:10px;
+list-style:none;
+}
+
+.menu li{
+white-space:nowrap;
+}
+
+.menu a{
+text-decoration:none;
+color:#ffe8a0;
+font-size:12px;
+letter-spacing:2px;
+padding:12px 16px;
+border-radius:40px;
+display:block;
+transition:0.4s;
+}
+
+.menu a:hover{
+background:
+rgba(255,230,160,0.12);
+
+transform:
+translateY(-4px);
+}
+
+/* ================= HOME ================= */
+
+.home{
+position:relative;
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.82)),
+url("photo/Лунный город магов.jpg");
+
+background-size:cover;
+background-position:center;
+}
+
+.moon{
+position:absolute;
+top:40px;
+right:40px;
+width:220px;
+height:220px;
+border-radius:50%;
+
+background:
+radial-gradient(circle,
+#fff4bc,
+#ffe08a 60%,
+transparent 75%);
+}
+
+.home-text{
+position:absolute;
+left:80px;
+top:180px;
+max-width:600px;
+}
+
+.home-text h2{
+font-size:95px;
+line-height:0.9;
+color:#ffe8a0;
+margin-bottom:30px;
+}
+
+.home-text p{
+font-size:21px;
+line-height:1.9;
+color:#f8f3e7;
+}
+
+/* ================= ABOUT ================= */
+
+.about-section{
+padding:120px 8%;
+background:#081225;
+}
+
+.about-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:90px;
+}
+
+.about-image img{
+width:390px;
+border-radius:30px;
+}
+
+.about-text{
+max-width:650px;
+}
+
+.about-text h2{
+font-size:90px;
+color:#ffe8a0;
+margin-bottom:25px;
+}
+
+.about-text h3{
+font-size:28px;
+letter-spacing:5px;
+color:#f8df9a;
+margin-bottom:30px;
+}
+
+.about-text p{
+font-size:22px;
+line-height:1.9;
+color:#f8f3e7;
+margin-bottom:40px;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:22px;
+}
+
+.skills span{
+padding:18px 34px;
+border-radius:60px;
+
+background:
+rgba(255,255,255,0.05);
+
+border:
+1px solid rgba(255,230,160,0.15);
+
+color:#ffe8a0;
+font-size:17px;
+transition:0.5s;
+}
+
+.skills span:hover{
+transform:
+translateY(-12px)
+scale(1.08);
+
+background:
+rgba(255,220,120,0.12);
+}
+
+/* ================= JOURNAL ================= */
+
+.journal-section{
+padding:140px 10%;
+background:#07111f;
+}
+
+.journal-heading{
+text-align:center;
+margin-bottom:100px;
+}
+
+.journal-heading h1{
+font-size:95px;
+color:#ffe8a0;
+}
+
+.journal-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:40px;
+}
+
+.journal-card{
+background:
+rgba(255,255,255,0.04);
+
+border:
+1px solid rgba(255,230,160,0.12);
+
+border-radius:35px;
+overflow:hidden;
+transition:0.5s;
+}
+
+.journal-card:hover{
+transform:
+translateY(-10px)
+scale(1.02);
+}
+
+.journal-card-img{
+height:240px;
+overflow:hidden;
+}
+
+.journal-card-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.journal-card-body{
+padding:30px;
+}
+
+.entry-date{
+color:#ffe08a;
+font-size:14px;
+letter-spacing:2px;
+}
+
+.entry-title{
+font-size:32px;
+margin:20px 0;
+color:#ffe8a0;
+}
+
+.entry-excerpt{
+font-size:18px;
+line-height:1.8;
+color:#f5f0e6;
+margin-bottom:20px;
+}
+
+.entry-tag{
+display:inline-block;
+padding:10px 20px;
+border-radius:40px;
+
+background:
+rgba(255,220,120,0.12);
+
+color:#ffe08a;
+}
+
+/* ================= PROJECTS ================= */
+
+.projects-section{
+padding:140px 8%;
+background:#111d36;
+}
+
+.projects-heading{
+text-align:center;
+margin-bottom:90px;
+}
+
+.projects-heading h1{
+font-size:95px;
+color:#ffe8a0;
+}
+
+.projects-container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.project-card{
+width:360px;
+border-radius:35px;
+overflow:hidden;
+
+background:
+rgba(255,255,255,0.05);
+
+transition:0.5s;
+}
+
+.project-card:hover{
+transform:
+translateY(-15px)
+scale(1.03);
+}
+
+.project-image{
+position:relative;
+overflow:hidden;
+}
+
+.project-image img{
+width:100%;
+height:260px;
+object-fit:cover;
+transition:0.6s;
+}
+
+.project-card:hover img{
+transform:scale(1.08);
+filter:brightness(0.4);
+}
+
+/* ===== OVERLAY ===== */
+
+.project-overlay{
+position:absolute;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:rgba(0,0,0,0.55);
+
+color:#ffe08a;
+
+font-size:18px;
+letter-spacing:4px;
+
+opacity:0;
+transition:0.5s;
+}
+
+.project-image:hover .project-overlay{
+opacity:1;
+}
+
+.project-image a{
+text-decoration:none;
+}
+
+.project-content{
+padding:35px;
+}
+
+.project-content h2{
+font-size:34px;
+color:#ffe8a0;
+margin-bottom:18px;
+}
+
+.project-content p{
+font-size:18px;
+line-height:1.8;
+color:#f5f0e6;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-section{
+padding:180px 8%;
+background:#02040a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.contact-box{
+width:1000px;
+padding:90px;
+border-radius:45px;
+
+background:
+rgba(255,255,255,0.05);
+
+text-align:center;
+}
+
+.contact-box h1{
+font-size:95px;
+color:#ffe8a0;
+margin-bottom:30px;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-bottom:70px;
+}
+
+.contact-links a{
+text-decoration:none;
+padding:18px 36px;
+border-radius:60px;
+
+background:
+rgba(255,220,120,0.08);
+
+color:#ffe08a;
+}
+
+.message-box{
+display:flex;
+flex-direction:column;
+gap:25px;
+max-width:700px;
+margin:auto;
+}
+
+.message-box h2{
+font-size:45px;
+color:#ffe8a0;
+}
+
+.message-box input,
+.message-box textarea{
+
+width:100%;
+padding:22px 28px;
+border:none;
+outline:none;
+border-radius:25px;
+
+background:
+rgba(255,255,255,0.06);
+
+color:white;
+font-size:18px;
+font-family:'Cinzel',serif;
+}
+
+.message-box textarea{
+height:180px;
+resize:none;
+}
+
+.message-box button{
+padding:20px;
+border:none;
+border-radius:60px;
+
+background:
+linear-gradient(45deg,#ffe08a,#f5c85f);
+
+color:black;
+font-size:18px;
+font-family:'Cinzel',serif;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<!-- ================= ENTER SCREEN ================= -->
+
+<div class="intro" id="intro">
+
+<h1>
+<span>WELCOME TO</span>
+YASHIKA'S<br>
+MAGICAL WORLD
+</h1>
+
+<p>
+A cinematic journey through dreams,
+magic and imagination.
+</p>
+
+<button class="enter-btn" onclick="enterWorld()">
+ENTER
+</button>
+
+</div>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="menu" id="menu">
+
+<ul>
+
+<li><a href="#about">ABOUT ME</a></li>
+<li><a href="#journal">JOURNAL ENTRIES</a></li>
+<li><a href="#projects">UI/UX PROJECTS</a></li>
+<li><a href="#coding">CREATIVE CODING</a></li>
+<li><a href="#contact">CONTACT ME</a></li>
+
+</ul>
+
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section class="home">
+
+<div class="moon"></div>
+
+<div class="home-text">
+
+<h2>
+WELCOME<br>
+TO THE<br>
+MAGICAL<br>
+LAND
+</h2>
+
+<p>
+Step into a world of wonder,
+magic and imagination.
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section" id="about">
+
+<div class="about-content">
+
+<div class="about-image">
+
+<!-- MAIN PHOTO -->
+<img src="photo/yash.png.jpeg">
+
+</div>
+
+<div class="about-text">
+
+<h2>ABOUT ME</h2>
+
+<h3>UI/UX DESIGNER</h3>
+
+<p>
+I love creating magical digital experiences,
+interactive worlds and cinematic storytelling.
+</p>
+
+<div class="skills">
+
+<span>Creative Thinker</span>
+<span>UI/UX Designer</span>
+<span>Creative Coding</span>
+<span>Visual Storytelling</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= JOURNAL ================= -->
+
+<section class="journal-section" id="journal">
+
+<div class="journal-heading">
+
+<h1>Creative Journal</h1>
+
+</div>
+
+<div class="journal-container">
+
+<!-- WEEK 1 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 1 PHOTO YAHA DALO -->
+<img src="photo/html.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 1</span>
+<h3 class="entry-title">Introduction to HTML</h3>
+<p class="entry-excerpt">I learned the basics of HTML and webpage structure.</p>
+<span class="entry-tag">🌙 HTML</span>
+</div>
+</div>
+
+<!-- WEEK 2 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 2 PHOTO YAHA DALO -->
+<img src="photo/face genrator.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 2</span>
+<h3 class="entry-title">Exploring CSS</h3>
+<p class="entry-excerpt">I explored colors layouts fonts and styling.</p>
+<span class="entry-tag">🎨 CSS</span>
+</div>
+</div>
+
+<!-- WEEK 3 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 3 PHOTO YAHA DALO -->
+<img src="photo/javascript.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 3</span>
+<h3 class="entry-title">JavaScript Basics</h3>
+<p class="entry-excerpt">I learned interactivity functions and events.</p>
+<span class="entry-tag">⚡ JS</span>
+</div>
+</div>
+
+<!-- WEEK 4 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 4 PHOTO YAHA DALO -->
+<img src="photo/p5.js.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 4</span>
+<h3 class="entry-title">Creative Coding with p5.js</h3>
+<p class="entry-excerpt">I explored animations and coding art.</p>
+<span class="entry-tag">✨ p5.js</span>
+</div>
+</div>
+
+<!-- WEEK 5 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 5 PHOTO YAHA DALO -->
+<img src="photo/pattern.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 5</span>
+<h3 class="entry-title">Interactive Patterns</h3>
+<p class="entry-excerpt">I created interactive visual patterns and shapes.</p>
+<span class="entry-tag">🌌 Patterns</span>
+</div>
+</div>
+
+<!-- WEEK 6 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 6 PHOTO YAHA DALO -->
+<img src="photo/face genrator.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 6</span>
+<h3 class="entry-title">Face Generator</h3>
+<p class="entry-excerpt">I built an artistic interactive face generator.</p>
+<span class="entry-tag">🎭 Face</span>
+</div>
+</div>
+
+<!-- WEEK 7 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 7 PHOTO YAHA DALO -->
+<img src="photo/childhood toy generator'.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 7</span>
+<h3 class="entry-title">Childhood Toy Recreation</h3>
+<p class="entry-excerpt">I recreated a nostalgic childhood toy digitally.</p>
+<span class="entry-tag">🧸 Toy</span>
+</div>
+</div>
+
+<!-- WEEK 8 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 8 PHOTO YAHA DALO -->
+<img src="photo/typography.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 8</span>
+<h3 class="entry-title">Typography Exploration</h3>
+<p class="entry-excerpt">I explored cinematic typography and layouts.</p>
+<span class="entry-tag">🔤 Typography</span>
+</div>
+</div>
+
+<!-- WEEK 9 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 9 PHOTO YAHA DALO -->
+<img src="photo/color theory.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 9</span>
+<h3 class="entry-title">Color Theory</h3>
+<p class="entry-excerpt">I explored emotional storytelling through colors.</p>
+<span class="entry-tag">🌈 Colors</span>
+</div>
+</div>
+
+<!-- WEEK 10 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 10 PHOTO YAHA DALO -->
+<img src="photo/UI DESIGN PRACTICE.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 10</span>
+<h3 class="entry-title">UI Design Practice</h3>
+<p class="entry-excerpt">I practiced interface layouts and hierarchy.</p>
+<span class="entry-tag">📱 UI</span>
+</div>
+</div>
+
+<!-- WEEK 11 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 11 PHOTO YAHA DALO -->
+<img src="photo/Animation and motion.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 11</span>
+<h3 class="entry-title">Animation & Motion</h3>
+<p class="entry-excerpt">I explored transitions hover and movement.</p>
+<span class="entry-tag">🎬 Motion</span>
+</div>
+</div>
+
+<!-- WEEK 12 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 12 PHOTO YAHA DALO -->
+<img src="photo/creative storytelling.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 12</span>
+<h3 class="entry-title">Creative Storytelling</h3>
+<p class="entry-excerpt">I combined visuals and storytelling experiences.</p>
+<span class="entry-tag">📖 Story</span>
+</div>
+</div>
+
+<!-- WEEK 13 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 13 PHOTO YAHA DALO -->
+<img src="photo/responsive design.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 13</span>
+<h3 class="entry-title">Responsive Design</h3>
+<p class="entry-excerpt">I designed layouts for desktop and mobile.</p>
+<span class="entry-tag">💻 Responsive</span>
+</div>
+</div>
+
+<!-- WEEK 14 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 14 PHOTO YAHA DALO -->
+<img src="photo/portfolio building.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 14</span>
+<h3 class="entry-title">Portfolio Building</h3>
+<p class="entry-excerpt">I explored project presentation and portfolio layouts.</p>
+<span class="entry-tag">🌟 Portfolio</span>
+</div>
+</div>
+
+<!-- WEEK 15 -->
+<div class="journal-card">
+<div class="journal-card-img">
+<!-- WEEK 15 PHOTO YAHA DALO -->
+<img src="photo/final reflection.jpg">
+</div>
+<div class="journal-card-body">
+<span class="entry-date">✦ Week 15</span>
+<h3 class="entry-title">Final Reflection</h3>
+<p class="entry-excerpt">I reflected on my magical creative coding journey.</p>
+<span class="entry-tag">✨ Final</span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= UI UX PROJECTS ================= -->
+
+<section class="projects-section" id="projects">
+
+<div class="projects-heading">
+<h1>UI/UX Projects</h1>
+</div>
+
+<div class="projects-container">
+
+<!-- PROJECT 1 -->
+
+<div class="project-card">
+
+<div class="project-image">
+
+<!-- PROJECT 1 PHOTO YAHA DALO -->
+<img src="photo/starbucks website.jpg">
+
+<!-- PROJECT 1 LINK YAHA DALO -->
+<a href="https://www.figma.com/proto/2Gkz0O46gImBZvSj8uPuhF?node-id=0-1&t=az3nfVEFHIYF5OIh-6" target="_blank">
+
+<div class="project-overlay">
+VIEW PROJECT
+</div>
+
+</a>
+
+</div>
+
+<div class="project-content">
+
+<h2>Starbucks Website Redesign</h2>
+
+<p>
+Premium cinematic redesign focused on storytelling.
+</p>
+
+</div>
+
+</div>
+
+<!-- PROJECT 2 -->
+
+<div class="project-card">
+
+<div class="project-image">
+
+<!-- PROJECT 2 PHOTO YAHA DALO -->
+<img src="photo/travel app.jpg">
+
+<!-- PROJECT 2 LINK YAHA DALO -->
+<a href="https://www.figma.com/design/528BwzI1EsXjsSjsNWfhYI/Untitled?m=auto&t=az3nfVEFHIYF5OIh-6" target="_blank">
+
+<div class="project-overlay">
+VIEW PROJECT
+</div>
+
+</a>
+
+</div>
+
+<div class="project-content">
+
+<h2>Travel App Concept</h2>
+
+<p>
+Immersive travel storytelling experience.
+</p>
+
+</div>
+
+</div>
+
+<!-- PROJECT 3 -->
+
+<div class="project-card">
+
+<div class="project-image">
+
+<!-- PROJECT 3 PHOTO YAHA DALO -->
+<img src="photo/starbucks app.jpg">
+
+<!-- PROJECT 3 LINK YAHA DALO -->
+<a href="https://www.figma.com/proto/XRRNfx0f6Qyz4sBuvsfMDt/Untitled?node-id=1-2" target="_blank">
+
+<div class="project-overlay">
+VIEW PROJECT
+</div>
+
+</a>
+
+</div>
+
+<div class="project-content">
+
+<h2>Starbucks App Redesign</h2>
+
+<p>
+Modern redesign with improved navigation.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CREATIVE CODING ================= -->
+
+<section class="projects-section" id="coding">
+
+<div class="projects-heading">
+<h1>Creative Coding</h1>
+</div>
+
+<div class="projects-container">
+
+<!-- CREATIVE PROJECT 1 -->
+
+<div class="project-card">
+
+<div class="project-image">
+
+<!-- FACE GENERATOR PHOTO YAHA DALO -->
+<img src="photo/face genrator.jpg">
+
+<!-- FACE GENERATOR LINK YAHA DALO -->
+<a href="https://editor.p5js.org/yashika2805/full/q8o8Gnb0t" target="_blank">
+
+<div class="project-overlay">
+VIEW PROJECT
+</div>
+
+</a>
+
+</div>
+
+<div class="project-content">
+
+<h2>Face Generator</h2>
+
+<p>
+Interactive artistic face generation project.
+</p>
+
+</div>
+
+</div>
+
+<!-- CREATIVE PROJECT 2 -->
+
+<div class="project-card">
+
+<div class="project-image">
+
+<!-- TOY PROJECT PHOTO YAHA DALO -->
+<img src="photo/childhood toy generator'.jpg">
+
+<!-- TOY PROJECT LINK YAHA DALO -->
+<a href="https://editor.p5js.org/yashika2805/full/8r_imgfdh" target="_blank">
+
+<div class="project-overlay">
+VIEW PROJECT
+</div>
+
+</a>
+
+</div>
+
+<div class="project-content">
+
+<h2>Childhood Toy Recreation</h2>
+
+<p>
+Playful nostalgic coding experiment.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact-section" id="contact">
+
+<div class="contact-box">
+
+<h1>LET'S CONNECT</h1>
+
+<div class="contact-links">
+
+<a href="https://instagram.com/itzyashika_" target="_blank">
+INSTAGRAM
+</a>
+
+<a href="mailto:yashika2805gmail.com">
+yashika2805gmail.com
+</a>
+
+<a href="#">
++91 98765 43210
+</a>
+
+</div>
+
+<div class="message-box">
+
+<h2>WRITE A MESSAGE</h2>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Write your magical message here..."></textarea>
+
+<button>SEND MESSAGE</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function enterWorld(){
+
+const intro = document.getElementById("intro");
+const menu = document.getElementById("menu");
+
+intro.style.opacity = "0";
+
+setTimeout(()=>{
+
+intro.style.display = "none";
+
+menu.classList.add("showMenu");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+},1000);
+
+}
+
+const cursor = document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
+
+});
+
+document.querySelectorAll("a, button, .skills span").forEach(item=>{
+
+item.addEventListener("mouseenter",()=>{
+cursor.classList.add("cursor-grow");
+});
+
+item.addEventListener("mouseleave",()=>{
+cursor.classList.remove("cursor-grow");
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
